@@ -3,7 +3,12 @@ FROM yiisoftware/yii2-php:7.4-apache
 WORKDIR /app
 
 # Instalar dependencias del sistema (solo lo necesario)
-RUN apt-get update && apt-get install -y \
+# Se excluye bullseye-security antes de instalar: Debian 11 esta fuera de soporte y su
+# repositorio de seguridad responde 404 en el pool (krb5, openssl, pam...), lo que rompe
+# el build con exit 100. Mismo rodeo que el Dockerfile de reayala-new-api, que explica el
+# detalle. El arreglo de fondo es salir de PHP 7.4 y bullseye.
+RUN sed -i '/bullseye-security/d' /etc/apt/sources.list \
+    && apt-get update && apt-get install -y \
     curl \
     cron \
     libc-client-dev \
