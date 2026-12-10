@@ -19,6 +19,9 @@ RUN a2enmod rewrite headers remoteip
 COPY docker/apache/remoteip.conf /etc/apache2/conf-available/
 RUN a2enconf remoteip
 
+# Mitigacion parcial de CVE-2026-109618/109619 mientras se corre PHP 7.4 (ver el .ini)
+COPY docker/php/mitigacion-cve-2026-109618.ini /usr/local/etc/php/conf.d/zz-mitigacion-cve-2026-109618.ini
+
 # Suprimir warning de ServerName
 RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf
 
