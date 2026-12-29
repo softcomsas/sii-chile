@@ -1,8 +1,8 @@
 <?php
 
-// comment out the following two lines when deployed to production
-defined('YII_DEBUG') or define('YII_DEBUG', true);
-defined('YII_ENV') or define('YII_ENV', 'dev');
+// Cerrado por defecto: en modo dev se montan /debug y /gii, que muestran la base y la configuracion.
+defined('YII_DEBUG') or define('YII_DEBUG', getenv('YII_DEBUG') === '1');
+defined('YII_ENV') or define('YII_ENV', getenv('YII_ENV') ?: 'prod');
 
 require __DIR__ . '/../vendor/autoload.php';
 require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';

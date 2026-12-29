@@ -9,8 +9,12 @@ return [
     'JWT.SECRET'=> '123456',
     'JWT.EXPIRE'=> 300,
 
-    //AUTH_HASH
-    'AUTH_HASH.KEY' => 'ABCabc123/*-',
+    /*
+     * La clave con la que firma la API: es su `SII_KEY`, y va en params-local. Vacia no
+     * abre nada, rechaza todo. Con EXIGIR en false solo se anota lo que se rechazaria.
+     */
+    'AUTH_HASH.KEY' => '',
+    'AUTH_HASH.EXIGIR' => true,
 
     //SII
     'SII.AMBIENTE' => 'DEV',

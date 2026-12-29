@@ -116,17 +116,13 @@ $config = [
             'Access-Control-Expose-Headers' => ['*']
         ],
     ],
-    // 'as Authenticator' => [
-    //     'class' => \app\components\CompositeAuth::class,
-    //     'optional' => ['debug/*', 'emitir/pendientes'],
-    //     'authMethods' => [
-    //         [
-    //             'class' => \app\components\QueryHashAuth::class,
-    //             'key' => $params['AUTH_HASH.KEY']
-    //         ],
-    //         \sizeg\jwt\JwtHttpBearerAuth::class,
-    //     ]
-    // ],
+    'as soloLaApi' => [
+        'class' => \app\components\SoloLaApi::class,
+        'clave' => $params['AUTH_HASH.KEY'],
+        'exigir' => $params['AUTH_HASH.EXIGIR'],
+        // La portada es el healthcheck del contenedor. El error se muestra al rechazar.
+        'except' => ['site/index', 'site/error'],
+    ],
     'params' => $params,
 ];
 
